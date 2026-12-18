@@ -1,7 +1,7 @@
 # drug_syn_dist
 
-Code for our framework that relates interactome distance to combination synergy: we measure the relative positionings of two
-perturbations' protein targets in the interactome, and test whether that distance tracks how synergistic the combination is.
+Code for our framework that relates interactome distance to combination synergy in which we measure the relative positioning of two
+perturbations' protein targets in the interactome and test whether that distance tracks how synergistic the combination is.
 
 Distances are computed on a weighted, undirected interactome
 (`data/0.5thr_filtered_PathFX_scored_interactome.txt`) from each perturbation's protein targets. The
