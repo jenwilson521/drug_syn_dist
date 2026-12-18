@@ -1,0 +1,30 @@
+# Copied to .gitignore in the public repo by step 5 of push_commands_121726.md.
+# A safety net only: licensed data lives in a SIBLING folder outside this tree,
+# where git cannot reach it at all.
+
+# analysis outputs
+results/
+
+# screen inputs - obtained from the sources listed in the README, not redistributed
+data/DREAM_inputs/
+data/ONeil_inputs/
+data/NCI_ALMANAC_inputs/
+data/GI_inputs/
+
+# licensed or third-party downloads - never redistributed
+resources/
+data/TTD/
+data/GO_sets_for_edge_reweighting/
+
+# large regenerable intermediates at the repo root (leading / so these never match source
+# directories of the same name, e.g. scripts/pipeline/distances/neighborhoods/)
+*.npz
+/diffusion_profiles/
+/neighborhoods/
+/distance_dictionaries/
+
+# caches and cluster logs
+__pycache__/
+*.pyc
+job_out/
+job_out_*
