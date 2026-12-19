@@ -1,6 +1,6 @@
-# Copied to .gitignore in the public repo by step 5 of push_commands_121726.md.
-# A safety net only: licensed data lives in a SIBLING folder outside this tree,
-# where git cannot reach it at all.
+# The inputs and intermediates sit beside the code in this tree so that the scripts
+# resolve their default paths, and are deliberately untracked: they are licensed,
+# too large for version control, or regenerable. The README names every source.
 
 # analysis outputs
 results/
@@ -10,11 +10,11 @@ data/DREAM_inputs/
 data/ONeil_inputs/
 data/NCI_ALMANAC_inputs/
 data/GI_inputs/
+data/depmap_expression/
+data/druggable_proteins_in_PathFX_0.5thr_int_db_022825.pkl
 
 # licensed or third-party downloads - never redistributed
 resources/
-data/TTD/
-data/GO_sets_for_edge_reweighting/
 
 # large regenerable intermediates at the repo root (leading / so these never match source
 # directories of the same name, e.g. scripts/pipeline/distances/neighborhoods/)

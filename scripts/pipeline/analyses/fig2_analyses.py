@@ -46,9 +46,9 @@ Options:
     --sections name [name ...]  tested_vs_randomized, gi_top_pair_closeness, gi_top_pair_correlations, gi_toxicity (default all)
     --n_draws n                 bootstrap resamples, structure-matched draws, permutations and 57-pair draws (default 1000)
     --gi_real_dist file         GI distances instead of results/distances/GI/multi_targ_38_dist_metric_dicts.pkl
-    --gi_rand_dist file         GI randomizations instead of results/distances/GI/randomizations/rand_38_dist_metrics.npz
+    --gi_rand_dist file         GI randomizations instead of results/distances/GI/randomizations/rand_multi_targ_38_dist_metrics.npz
     --dream_real_dist file      DREAM distances instead of results/distances/DREAM/multi_targ_38_dist_metric_dicts.pkl
-    --dream_rand_dist file      DREAM randomizations instead of results/distances/DREAM/randomizations/rand_38_dist_metrics.npz
+    --dream_rand_dist file      DREAM randomizations instead of results/distances/DREAM/randomizations/rand_multi_targ_38_dist_metrics.npz
     --data_dir dir              read the screen files from dir instead of data/
     --out_dir dir               save the outputs in dir instead of results/figure2/
     --overwrite                 replace output files that already exist (by default the script stops instead)
@@ -195,7 +195,7 @@ def main():
     parser.add_argument('--n_draws', metavar='n', type=int, default=1000)
     for screen in ('gi', 'dream'):
         parser.add_argument('--%s_real_dist' % screen, metavar='file', default=os.path.join(repo, 'results', 'distances', screen.upper(), 'multi_targ_38_dist_metric_dicts.pkl'))
-        parser.add_argument('--%s_rand_dist' % screen, metavar='file', default=os.path.join(repo, 'results', 'distances', screen.upper(), 'randomizations', 'rand_38_dist_metrics.npz'))
+        parser.add_argument('--%s_rand_dist' % screen, metavar='file', default=os.path.join(repo, 'results', 'distances', screen.upper(), 'randomizations', 'rand_multi_targ_38_dist_metrics.npz'))
     parser.add_argument('--data_dir', metavar='dir', default=os.path.join(repo, 'data'))
     parser.add_argument('--out_dir', metavar='dir', default=os.path.join(repo, 'results', 'figure2'))
     parser.add_argument('--overwrite', action='store_true')

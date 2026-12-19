@@ -6,11 +6,11 @@ Definitions: scripts/ch1/lib/distances.py. Needs single-target diffusion profile
 (compute_diffusion_profiles.py / run_PageRank_Nibble.py with --degree_matched_random).
 
 Out (out_dir):
-    rand_targsets.pkl                   {'seed', 'real_targsets': {set key: genes}, 'mappings': [{real target: random protein}],
-                                         'rand_targsets': [{real set key: random genes, in the order of
-                                         its real targets}]} (one entry per randomization)
-    rand_38_dist_metrics.npz            dist (randomizations x pairs x metrics), pairs (real pair keys T1set__T2set, sorted),
-                                        metrics (T1_to_T2@0.06 ... N2_to_N1@0.75, ASP, SP_targs)
+    rand_targsets.pkl                      {'seed', 'real_targsets': {set key: genes}, 'mappings': [{real target: random protein}],
+                                            'rand_targsets': [{real set key: random genes, in the order of
+                                            its real targets}]} (one entry per randomization)
+    rand_multi_targ_38_dist_metrics.npz    dist (randomizations x pairs x metrics), pairs (real pair keys T1set__T2set, sorted),
+                                           metrics (T1_to_T2@0.06 ... N2_to_N1@0.75, ASP, SP_targs)
 
 Run: python calc_rand_distance_metrics.py --screens DREAM
      python calc_rand_distance_metrics.py --rand_targsets file --profile_dir dir --nbhd_file file --out_dir dir
@@ -75,7 +75,7 @@ def main():
     profile_dir = args.profile_dir or os.path.join(repo, 'results', 'diffusion_profiles', label + '_with_degree_matched_random')
     nbhd_file = args.nbhd_file or os.path.join(repo, 'results', 'neighborhoods', label + '_with_degree_matched_random', 'PRN_nbhd_opt_alpha.pkl')
     out_dir = args.out_dir or os.path.join(repo, 'results', 'distances', label, 'randomizations')
-    out = {k: os.path.join(out_dir, f) for k, f in (('rand', 'rand_targsets.pkl'), ('dist', 'rand_38_dist_metrics.npz'))}
+    out = {k: os.path.join(out_dir, f) for k, f in (('rand', 'rand_targsets.pkl'), ('dist', 'rand_multi_targ_38_dist_metrics.npz'))}
     for path in out.values():
         if os.path.exists(path) and not args.overwrite:
             raise SystemExit('%s exists - pass --overwrite to replace it' % path)

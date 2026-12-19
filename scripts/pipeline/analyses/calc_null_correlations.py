@@ -18,7 +18,7 @@ Options:
     --screen name               DREAM, ONeil or NCI_ALMANAC
     --line_metrics m [m ...]    metrics computed per line (default: all 38 for DREAM, T2_to_N1@0.75 and ASP_nbhd otherwise; 'all' = all 38)
     --real_dist file            real distances instead of results/distances/<screen>/multi_targ_38_dist_metric_dicts.pkl
-    --rand_dist file            random distances instead of results/distances/<screen>/randomizations/rand_38_dist_metrics.npz
+    --rand_dist file            random distances instead of results/distances/<screen>/randomizations/rand_multi_targ_38_dist_metrics.npz
     --data_dir dir              read the synergy and tissue files from dir instead of data/
     --out_dir dir               save the outputs in dir instead of results/null_correlations/<screen>/
     --overwrite                 replace output files that already exist (by default the script stops instead)
@@ -71,7 +71,7 @@ def main():
     args = parser.parse_args()
     dist_dir = os.path.join(repo, 'results', 'distances', args.screen)
     real_file = args.real_dist or os.path.join(dist_dir, 'multi_targ_38_dist_metric_dicts.pkl')
-    rand_file = args.rand_dist or os.path.join(dist_dir, 'randomizations', 'rand_38_dist_metrics.npz')
+    rand_file = args.rand_dist or os.path.join(dist_dir, 'randomizations', 'rand_multi_targ_38_dist_metrics.npz')
     out_dir = args.out_dir or os.path.join(repo, 'results', 'null_correlations', args.screen)
     out = {k: os.path.join(out_dir, f) for k, f in (('summary', 'null_summary.csv'), ('draws', 'null_draws_reference.csv'))}
     for path in out.values():

@@ -2,7 +2,7 @@
 Per-cell-line gene expression calls and expression filtering of drug target sets, shared by the figure analyses and chapter 2.
 
 Expression comes from the DepMap table OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv (log2(TPM + 1), default entry per
-model), which is too large for the repository and is read from project space; pass expression_file to use another copy.
+model), which is kept in data/depmap_expression/ rather than in version control; pass expression_file to use another copy.
 A gene counts as expressed in a cell line when
     zfpkm   its zFPKM >= -3 (Hart et al. 2013 BMC Genomics): log2 TPM centered on the density peak of the active genes, with the
             sd taken from the half-Gaussian to its right, so the threshold adapts to each sample's distribution
@@ -14,7 +14,9 @@ import os
 import numpy as np, pandas as pd
 from scipy.stats import gaussian_kde
 
-depmap_expression_file = '/u/project/lune/ebozich/data/depmap_expression/OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv'
+repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+depmap_expression_file = os.path.join(repo, 'data', 'depmap_expression',
+                                      'OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv')
 dream_depmap_ids = {'BT-20': 'ACH-000536', 'BT-474': 'ACH-000927', 'CAMA-1': 'ACH-000783',
                     'MCF7': 'ACH-000019', 'MDA-MB-157': 'ACH-000621'}       # checked against Cellosaurus 2026-09-22
 receptor_of = {'TNFSF10': ['TNFRSF10A', 'TNFRSF10B']}                       # TRAIL is added to the culture: judge its receptors

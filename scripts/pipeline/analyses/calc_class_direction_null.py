@@ -29,7 +29,7 @@ Options:
     --screen name               ONeil or NCI_ALMANAC
     --rand_targsets file        the randomizations' real -> random target-set mapping (a list with one dict per randomization)
     --real_dist file            real distances instead of results/distances/<screen>/multi_targ_38_dist_metric_dicts.pkl
-    --rand_dist file            random distances instead of results/distances/<screen>/randomizations/rand_38_dist_metrics.npz
+    --rand_dist file            random distances instead of results/distances/<screen>/randomizations/rand_multi_targ_38_dist_metrics.npz
     --nbhd_file file            neighborhoods instead of results/neighborhoods/<screen>/PRN_nbhd_opt_alpha.pkl
     --n_iter n                  use only the first n randomizations (default all)
     --data_dir dir              read the screen files from dir instead of data/
@@ -85,7 +85,7 @@ def main():
     args = parser.parse_args()
     screen = args.screen
     real_dist = args.real_dist or os.path.join(repo, 'results', 'distances', screen, 'multi_targ_38_dist_metric_dicts.pkl')
-    rand_dist = args.rand_dist or os.path.join(repo, 'results', 'distances', screen, 'randomizations', 'rand_38_dist_metrics.npz')
+    rand_dist = args.rand_dist or os.path.join(repo, 'results', 'distances', screen, 'randomizations', 'rand_multi_targ_38_dist_metrics.npz')
     nbhd_file = args.nbhd_file or os.path.join(repo, 'results', 'neighborhoods', screen, 'PRN_nbhd_opt_alpha.pkl')
     out_dir = args.out_dir or os.path.join(repo, 'results', 'null_correlations', screen)
     out_files = {f: os.path.join(out_dir, f) for f in ('class_direction_null.csv', 'class_direction_null_draws.csv')}

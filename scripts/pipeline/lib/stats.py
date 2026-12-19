@@ -186,8 +186,8 @@ def null_corr(units, real, rand, pairs, min_line=5, min_total=10, drop_nan=True)
 
         :param units: {cell line: {target-set combination: synergy}} (lines to pool; already filtered, e.g. synergy >= 0)
         :param real: {target-set combination: real distance}
-        :param rand: random distances, randomizations x pairs (rand_38_dist_metrics.npz: dist[:, :, metric index])
-        :param pairs: target-set combination of each rand column (rand_38_dist_metrics.npz: pairs)
+        :param rand: random distances, randomizations x pairs (rand_multi_targ_38_dist_metrics.npz: dist[:, :, metric index])
+        :param pairs: target-set combination of each rand column (rand_multi_targ_38_dist_metrics.npz: pairs)
         :param min_line: lines with fewer kept units are left out
         :param min_total: correlation = NaN with fewer kept units in total
         :param drop_nan: leave out the randomizations whose correlation is NaN; False keeps them, so that several statistics'
